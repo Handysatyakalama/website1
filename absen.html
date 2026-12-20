@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Digital</title>
+
+    <!-- Menghubungkan CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>ABSENSI DIGITAL</h1>
+        <p>Sistem Pencatatan Kehadiran</p>
+
+        <div id="jam">00:00:00</div>
+        <p id="tanggal"></p>
+    </div>
+
+    <div class="card">
+        <h2>Input Absensi</h2>
+
+        <input
+            type="text"
+            id="nama"
+            placeholder="Masukkan nama lengkap..."
+        >
+
+        <button onclick="absen()">
+            Absen Sekarang
+        </button>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            Total Absensi
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="stat">
+            Absensi Hari Ini
+            <h2 id="hariIni">0</h2>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>History Absensi</h2>
+
+        <input
+            type="text"
+            id="cari"
+            placeholder="Cari nama..."
+            oninput="tampilkanData()"
+        >
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama</th>
+                        <th>Hari & Tanggal</th>
+                        <th>Jam</th>
+                    </tr>
+                </thead>
+
+                <tbody id="riwayat"></tbody>
+            </table>
+
+        </div>
+
+        <br>
+
+        <button class="hapus" onclick="hapusSemua()">
+            Hapus Semua History
+        </button>
+
+    </div>
+
+</div>
+
+<!-- Menghubungkan JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
